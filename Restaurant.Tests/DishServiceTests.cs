@@ -4,9 +4,6 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.Tests
 {
-    /// <summary>
-    /// Тести сервісу страв.
-    /// </summary>
     [TestClass]
     public class DishServiceTests
     {
@@ -14,9 +11,6 @@ namespace Restaurant.Tests
         private int _potatoId;
         private int _flourId;
 
-        /// <summary>
-        /// Готує сховище з двома інгредієнтами.
-        /// </summary>
         [TestInitialize]
         public void Setup()
         {
@@ -25,9 +19,6 @@ namespace Restaurant.Tests
             _flourId = _manager.Ingredients.Add("Борошно", "г").Id;
         }
 
-        /// <summary>
-        /// Додана страва містить вказаний склад.
-        /// </summary>
         [TestMethod]
         public void Add_ValidData_ContainsIngredients()
         {
@@ -37,9 +28,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(85m, dish.Price);
         }
 
-        /// <summary>
-        /// Страва з неіснуючим інгредієнтом не додається.
-        /// </summary>
         [TestMethod]
         public void Add_UnknownIngredient_ThrowsEntityNotFoundException()
         {
@@ -47,9 +35,6 @@ namespace Restaurant.Tests
                 () => _manager.Dishes.Add("Деруни", 85m, 15, new[] { 99 }));
         }
 
-        /// <summary>
-        /// Ціна страви має бути додатною.
-        /// </summary>
         [TestMethod]
         public void ChangePrice_NegativePrice_ThrowsValidationException()
         {
@@ -58,9 +43,6 @@ namespace Restaurant.Tests
             Assert.ThrowsException<ValidationException>(() => _manager.Dishes.ChangePrice(id, -5m));
         }
 
-        /// <summary>
-        /// Додавання та видалення інгредієнта змінює склад страви.
-        /// </summary>
         [TestMethod]
         public void AddAndRemoveIngredient_ChangesComposition()
         {
@@ -70,9 +52,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(1, _manager.Dishes.RemoveIngredient(id, _potatoId).Ingredients.Count);
         }
 
-        /// <summary>
-        /// Назва, ціна та час приготування змінюються.
-        /// </summary>
         [TestMethod]
         public void RenameChangePriceAndTime_UpdatesDish()
         {
@@ -88,9 +67,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(18, dish.CookingTimeMinutes);
         }
 
-        /// <summary>
-        /// Страву, що є в замовленні, видалити не можна.
-        /// </summary>
         [TestMethod]
         public void Remove_DishInOrder_ThrowsEntityInUseException()
         {

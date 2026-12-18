@@ -2,16 +2,9 @@ using System.Globalization;
 
 namespace Restaurant.PL.Menus
 {
-    /// <summary>
-    /// Зчитування та перевірка введення користувача з консолі.
-    /// </summary>
+    /// <summary>Введення з консолі</summary>
     public static class ConsoleInput
     {
-        /// <summary>
-        /// Зчитує непорожній рядок.
-        /// </summary>
-        /// <param name="prompt">Підказка для користувача.</param>
-        /// <returns>Введений рядок.</returns>
         public static string ReadString(string prompt)
         {
             while (true)
@@ -27,22 +20,12 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Зчитує рядок, який може бути порожнім.
-        /// </summary>
-        /// <param name="prompt">Підказка для користувача.</param>
-        /// <returns>Введений рядок (можливо порожній).</returns>
         public static string ReadOptionalString(string prompt)
         {
             Console.Write(prompt);
             return ReadLineOrExit().Trim();
         }
 
-        /// <summary>
-        /// Зчитує ціле число.
-        /// </summary>
-        /// <param name="prompt">Підказка для користувача.</param>
-        /// <returns>Введене число.</returns>
         public static int ReadInt(string prompt)
         {
             while (true)
@@ -57,11 +40,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Зчитує десяткове число (допускається як крапка, так і кома).
-        /// </summary>
-        /// <param name="prompt">Підказка для користувача.</param>
-        /// <returns>Введене число.</returns>
         public static decimal ReadDecimal(string prompt)
         {
             while (true)
@@ -77,11 +55,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Зчитує список цілих чисел, розділених пробілами або комами.
-        /// </summary>
-        /// <param name="prompt">Підказка для користувача.</param>
-        /// <returns>Введені числа.</returns>
         public static List<int> ReadIntList(string prompt)
         {
             while (true)
@@ -112,10 +85,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Зчитує рядок; якщо введення закінчилось, завершує програму.
-        /// </summary>
-        /// <returns>Зчитаний рядок.</returns>
         private static string ReadLineOrExit()
         {
             string? line = Console.ReadLine();

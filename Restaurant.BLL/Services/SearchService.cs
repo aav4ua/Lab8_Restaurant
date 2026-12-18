@@ -3,27 +3,16 @@ using Restaurant.DAL.Interfaces;
 
 namespace Restaurant.BLL.Services
 {
-    /// <summary>
-    /// Сервіс пошуку за ключовим словом.
-    /// </summary>
+    /// <summary>Сервіс пошуку за ключовим словом</summary>
     public class SearchService
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        /// <summary>
-        /// Створює сервіс пошуку.
-        /// </summary>
-        /// <param name="unitOfWork">Доступ до даних.</param>
         public SearchService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
         }
 
-        /// <summary>
-        /// Шукає інгредієнти, назва або одиниця виміру яких містить ключове слово.
-        /// </summary>
-        /// <param name="keyword">Ключове слово (без урахування регістру).</param>
-        /// <returns>Знайдені інгредієнти.</returns>
         public IReadOnlyList<IngredientModel> SearchIngredients(string keyword)
         {
             string text = Guard.NotEmpty(keyword, "Ключове слово");
@@ -34,11 +23,6 @@ namespace Restaurant.BLL.Services
                 .ToList();
         }
 
-        /// <summary>
-        /// Шукає замовлення за ключовим словом: номер замовлення, номер столика або назва страви.
-        /// </summary>
-        /// <param name="keyword">Ключове слово (без урахування регістру).</param>
-        /// <returns>Знайдені замовлення.</returns>
         public IReadOnlyList<OrderModel> SearchOrders(string keyword)
         {
             string text = Guard.NotEmpty(keyword, "Ключове слово");
@@ -51,12 +35,6 @@ namespace Restaurant.BLL.Services
                 .ToList();
         }
 
-        /// <summary>
-        /// Перевіряє входження підрядка без урахування регістру.
-        /// </summary>
-        /// <param name="source">Рядок, у якому шукаємо.</param>
-        /// <param name="value">Шуканий підрядок.</param>
-        /// <returns>true, якщо підрядок знайдено.</returns>
         private static bool Contains(string source, string value)
         {
             return source.Contains(value, StringComparison.CurrentCultureIgnoreCase);

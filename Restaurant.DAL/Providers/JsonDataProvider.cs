@@ -6,9 +6,7 @@ using Restaurant.DAL.Interfaces;
 
 namespace Restaurant.DAL.Providers
 {
-    /// <summary>
-    /// Постачальник даних, що зберігає дані ресторану у JSON-файлі.
-    /// </summary>
+    /// <summary>Зберігання даних у JSON-файлі</summary>
     public class JsonDataProvider : IDataProvider
     {
         private static readonly JsonSerializerOptions SerializerOptions = new JsonSerializerOptions
@@ -19,10 +17,6 @@ namespace Restaurant.DAL.Providers
 
         private readonly string _filePath;
 
-        /// <summary>
-        /// Створює постачальника для заданого файлу.
-        /// </summary>
-        /// <param name="filePath">Шлях до JSON-файлу.</param>
         public JsonDataProvider(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
@@ -33,7 +27,6 @@ namespace Restaurant.DAL.Providers
             _filePath = filePath;
         }
 
-        /// <inheritdoc/>
         public RestaurantData Load()
         {
             if (!File.Exists(_filePath))
@@ -50,7 +43,6 @@ namespace Restaurant.DAL.Providers
             return JsonSerializer.Deserialize<RestaurantData>(json, SerializerOptions) ?? new RestaurantData();
         }
 
-        /// <inheritdoc/>
         public void Save(RestaurantData data)
         {
             ArgumentNullException.ThrowIfNull(data);

@@ -5,28 +5,16 @@ using Restaurant.DAL.Interfaces;
 
 namespace Restaurant.BLL.Services
 {
-    /// <summary>
-    /// Сервіс керування інгредієнтами.
-    /// </summary>
+    /// <summary>Сервіс керування інгредієнтами</summary>
     public class IngredientService
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        /// <summary>
-        /// Створює сервіс інгредієнтів.
-        /// </summary>
-        /// <param name="unitOfWork">Доступ до даних.</param>
         public IngredientService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
         }
 
-        /// <summary>
-        /// Додає новий інгредієнт.
-        /// </summary>
-        /// <param name="name">Назва інгредієнта.</param>
-        /// <param name="unit">Одиниця виміру.</param>
-        /// <returns>Модель доданого інгредієнта.</returns>
         public IngredientModel Add(string name, string unit)
         {
             string checkedName = Guard.NotEmpty(name, "Назва");
@@ -39,10 +27,6 @@ namespace Restaurant.BLL.Services
             return ModelMapper.ToModel(ingredient);
         }
 
-        /// <summary>
-        /// Видаляє інгредієнт, якщо він не входить до складу жодної страви.
-        /// </summary>
-        /// <param name="id">Ідентифікатор інгредієнта.</param>
         public void Remove(int id)
         {
             GetEntity(id);
@@ -61,13 +45,6 @@ namespace Restaurant.BLL.Services
             _unitOfWork.Save();
         }
 
-        /// <summary>
-        /// Змінює дані інгредієнта.
-        /// </summary>
-        /// <param name="id">Ідентифікатор інгредієнта.</param>
-        /// <param name="name">Нова назва.</param>
-        /// <param name="unit">Нова одиниця виміру.</param>
-        /// <returns>Модель зміненого інгредієнта.</returns>
         public IngredientModel Update(int id, string name, string unit)
         {
             Ingredient ingredient = GetEntity(id);
@@ -82,10 +59,6 @@ namespace Restaurant.BLL.Services
             return ModelMapper.ToModel(ingredient);
         }
 
-        /// <summary>
-        /// Повертає перелік усіх інгредієнтів, упорядкований за назвою.
-        /// </summary>
-        /// <returns>Колекція моделей інгредієнтів.</returns>
         public IReadOnlyList<IngredientModel> GetAll()
         {
             return _unitOfWork.Ingredients.GetAll()
@@ -94,31 +67,16 @@ namespace Restaurant.BLL.Services
                 .ToList();
         }
 
-        /// <summary>
-        /// Повертає інгредієнт за ідентифікатором.
-        /// </summary>
-        /// <param name="id">Ідентифікатор інгредієнта.</param>
-        /// <returns>Модель інгредієнта.</returns>
         public IngredientModel GetById(int id)
         {
             return ModelMapper.ToModel(GetEntity(id));
         }
 
-        /// <summary>
-        /// Знаходить сутність інгредієнта або кидає виняток.
-        /// </summary>
-        /// <param name="id">Ідентифікатор інгредієнта.</param>
-        /// <returns>Сутність інгредієнта.</returns>
         private Ingredient GetEntity(int id)
         {
             return _unitOfWork.Ingredients.GetById(id) ?? throw new EntityNotFoundException("Інгредієнт", id);
         }
 
-        /// <summary>
-        /// Перевіряє, що інгредієнта з такою назвою ще немає.
-        /// </summary>
-        /// <param name="name">Назва для перевірки.</param>
-        /// <param name="currentId">Ідентифікатор інгредієнта, який змінюється (0 для нового).</param>
         private void EnsureNameIsUnique(string name, int currentId)
         {
             bool exists = _unitOfWork.Ingredients

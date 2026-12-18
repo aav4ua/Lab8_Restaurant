@@ -4,7 +4,7 @@ using Restaurant.PL;
 using Restaurant.PL.Menus;
 
 Console.OutputEncoding = Encoding.UTF8;
-Console.InputEncoding = Encoding.UTF8;
+Console.InputEncoding = OperatingSystem.IsWindows() ? Encoding.Unicode : Encoding.UTF8;
 
 string dataFile = Path.Combine(AppContext.BaseDirectory, "restaurant.json");
 bool isFirstRun = !File.Exists(dataFile);

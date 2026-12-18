@@ -2,43 +2,25 @@ using Restaurant.BLL.Models;
 
 namespace Restaurant.PL.Menus
 {
-    /// <summary>
-    /// Виведення даних ресторану на консоль.
-    /// </summary>
+    /// <summary>Виведення на консоль</summary>
     public static class ConsolePrinter
     {
-        /// <summary>
-        /// Виводить заголовок розділу.
-        /// </summary>
-        /// <param name="title">Текст заголовка.</param>
         public static void Header(string title)
         {
             Console.WriteLine();
             Console.WriteLine($"===== {title} =====");
         }
 
-        /// <summary>
-        /// Виводить повідомлення про успішну дію.
-        /// </summary>
-        /// <param name="message">Текст повідомлення.</param>
         public static void Success(string message)
         {
             WriteColored($"✔ {message}", ConsoleColor.Green);
         }
 
-        /// <summary>
-        /// Виводить повідомлення про помилку.
-        /// </summary>
-        /// <param name="message">Текст помилки.</param>
         public static void Error(string message)
         {
             WriteColored($"✖ {message}", ConsoleColor.Red);
         }
 
-        /// <summary>
-        /// Виводить перелік інгредієнтів.
-        /// </summary>
-        /// <param name="ingredients">Інгредієнти для виведення.</param>
         public static void PrintIngredients(IReadOnlyList<IngredientModel> ingredients)
         {
             if (ingredients.Count == 0)
@@ -54,10 +36,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Виводить меню (перелік страв).
-        /// </summary>
-        /// <param name="dishes">Страви для виведення.</param>
         public static void PrintDishes(IReadOnlyList<DishModel> dishes)
         {
             if (dishes.Count == 0)
@@ -73,10 +51,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Виводить детальну інформацію про страву.
-        /// </summary>
-        /// <param name="dish">Страва.</param>
         public static void PrintDishDetails(DishModel dish)
         {
             Console.WriteLine($"Страва #{dish.Id}: {dish.Name}");
@@ -88,10 +62,6 @@ namespace Restaurant.PL.Menus
             Console.WriteLine($"  Склад: {composition}");
         }
 
-        /// <summary>
-        /// Виводить перелік замовлень.
-        /// </summary>
-        /// <param name="orders">Замовлення для виведення.</param>
         public static void PrintOrders(IReadOnlyList<OrderModel> orders)
         {
             if (orders.Count == 0)
@@ -108,10 +78,6 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Виводить детальну інформацію про замовлення.
-        /// </summary>
-        /// <param name="order">Замовлення.</param>
         public static void PrintOrderDetails(OrderModel order)
         {
             Console.WriteLine($"Замовлення #{order.Id}, столик №{order.TableNumber}, {order.CreatedAt:dd.MM.yyyy HH:mm}");
@@ -124,11 +90,6 @@ namespace Restaurant.PL.Menus
             Console.WriteLine($"  Загальна вартість: {order.TotalPrice:0.00} грн");
         }
 
-        /// <summary>
-        /// Виводить рядок заданим кольором.
-        /// </summary>
-        /// <param name="text">Текст.</param>
-        /// <param name="color">Колір тексту.</param>
         private static void WriteColored(string text, ConsoleColor color)
         {
             ConsoleColor previous = Console.ForegroundColor;

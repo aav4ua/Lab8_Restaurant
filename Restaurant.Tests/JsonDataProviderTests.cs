@@ -2,15 +2,9 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.Tests
 {
-    /// <summary>
-    /// Тести збереження даних у JSON-файл.
-    /// </summary>
     [TestClass]
     public class JsonDataProviderTests
     {
-        /// <summary>
-        /// Дані, збережені у файл, відновлюються новим екземпляром менеджера.
-        /// </summary>
         [TestMethod]
         public void SaveAndLoad_RestoresData()
         {

@@ -2,15 +2,9 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.PL
 {
-    /// <summary>
-    /// Початкове наповнення даних для демонстрації роботи програми.
-    /// </summary>
+    /// <summary>Демонстраційні дані</summary>
     public static class DemoData
     {
-        /// <summary>
-        /// Додає демонстраційні інгредієнти, страви та замовлення.
-        /// </summary>
-        /// <param name="manager">Менеджер сервісів ресторану.</param>
         public static void Seed(RestaurantManager manager)
         {
             int beet = manager.Ingredients.Add("Буряк", "г").Id;

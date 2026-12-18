@@ -4,26 +4,17 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.Tests
 {
-    /// <summary>
-    /// Тести сервісу інгредієнтів.
-    /// </summary>
     [TestClass]
     public class IngredientServiceTests
     {
         private RestaurantManager _manager = null!;
 
-        /// <summary>
-        /// Створює чисте сховище в пам'яті перед кожним тестом.
-        /// </summary>
         [TestInitialize]
         public void Setup()
         {
             _manager = RestaurantManager.CreateInMemory();
         }
 
-        /// <summary>
-        /// Додавання інгредієнта присвоює йому ідентифікатор.
-        /// </summary>
         [TestMethod]
         public void Add_ValidData_AssignsId()
         {
@@ -35,9 +26,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(2, _manager.Ingredients.GetAll().Count);
         }
 
-        /// <summary>
-        /// Не можна додати два інгредієнти з однаковою назвою.
-        /// </summary>
         [TestMethod]
         public void Add_DuplicateName_ThrowsValidationException()
         {
@@ -46,18 +34,12 @@ namespace Restaurant.Tests
             Assert.ThrowsException<ValidationException>(() => _manager.Ingredients.Add("картопля", "кг"));
         }
 
-        /// <summary>
-        /// Порожня назва не допускається.
-        /// </summary>
         [TestMethod]
         public void Add_EmptyName_ThrowsValidationException()
         {
             Assert.ThrowsException<ValidationException>(() => _manager.Ingredients.Add("  ", "г"));
         }
 
-        /// <summary>
-        /// Зміна інгредієнта оновлює назву та одиницю виміру.
-        /// </summary>
         [TestMethod]
         public void Update_ValidData_ChangesIngredient()
         {
@@ -70,9 +52,6 @@ namespace Restaurant.Tests
             Assert.AreEqual("кг", ingredient.Unit);
         }
 
-        /// <summary>
-        /// Інгредієнт, що не входить до страв, видаляється.
-        /// </summary>
         [TestMethod]
         public void Remove_UnusedIngredient_Removes()
         {
@@ -83,9 +62,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(0, _manager.Ingredients.GetAll().Count);
         }
 
-        /// <summary>
-        /// Інгредієнт, що входить до складу страви, видалити не можна.
-        /// </summary>
         [TestMethod]
         public void Remove_IngredientUsedInDish_ThrowsEntityInUseException()
         {
@@ -95,9 +71,6 @@ namespace Restaurant.Tests
             Assert.ThrowsException<EntityInUseException>(() => _manager.Ingredients.Remove(id));
         }
 
-        /// <summary>
-        /// Пошук неіснуючого інгредієнта кидає виняток.
-        /// </summary>
         [TestMethod]
         public void GetById_UnknownId_ThrowsEntityNotFoundException()
         {

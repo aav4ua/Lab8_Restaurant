@@ -1,13 +1,8 @@
 namespace Restaurant.DAL.Interfaces
 {
-    /// <summary>
-    /// Базовий інтерфейс сутності, що має унікальний ідентифікатор.
-    /// </summary>
+    /// <summary>Сутність з Id</summary>
     public interface IEntity
     {
-        /// <summary>
-        /// Унікальний ідентифікатор сутності.
-        /// </summary>
         int Id { get; set; }
     }
 }

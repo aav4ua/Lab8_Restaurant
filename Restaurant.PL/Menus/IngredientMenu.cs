@@ -3,15 +3,9 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.PL.Menus
 {
-    /// <summary>
-    /// Меню керування інгредієнтами.
-    /// </summary>
+    /// <summary>Меню керування інгредієнтами</summary>
     public class IngredientMenu : MenuBase
     {
-        /// <summary>
-        /// Створює меню інгредієнтів.
-        /// </summary>
-        /// <param name="manager">Менеджер сервісів ресторану.</param>
         public IngredientMenu(RestaurantManager manager) : base(manager, "Інгредієнти")
         {
             AddItem("Переглянути всі інгредієнти", ShowAll);
@@ -20,17 +14,11 @@ namespace Restaurant.PL.Menus
             AddItem("Видалити інгредієнт", Remove);
         }
 
-        /// <summary>
-        /// Виводить усі інгредієнти.
-        /// </summary>
         private void ShowAll()
         {
             ConsolePrinter.PrintIngredients(Manager.Ingredients.GetAll());
         }
 
-        /// <summary>
-        /// Додає інгредієнт за даними користувача.
-        /// </summary>
         private void Add()
         {
             string name = ConsoleInput.ReadString("Назва: ");
@@ -39,9 +27,6 @@ namespace Restaurant.PL.Menus
             ConsolePrinter.Success($"Додано інгредієнт {ingredient}.");
         }
 
-        /// <summary>
-        /// Змінює інгредієнт; порожнє введення залишає старе значення.
-        /// </summary>
         private void Update()
         {
             int id = ConsoleInput.ReadInt("Id інгредієнта: ");
@@ -56,9 +41,6 @@ namespace Restaurant.PL.Menus
             ConsolePrinter.Success($"Інгредієнт змінено: {updated}.");
         }
 
-        /// <summary>
-        /// Видаляє інгредієнт.
-        /// </summary>
         private void Remove()
         {
             int id = ConsoleInput.ReadInt("Id інгредієнта: ");

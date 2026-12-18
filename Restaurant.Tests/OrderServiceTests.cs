@@ -4,9 +4,6 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.Tests
 {
-    /// <summary>
-    /// Тести сервісів замовлень та пошуку.
-    /// </summary>
     [TestClass]
     public class OrderServiceTests
     {
@@ -14,9 +11,6 @@ namespace Restaurant.Tests
         private int _borschId;
         private int _derunyId;
 
-        /// <summary>
-        /// Готує сховище з двома стравами.
-        /// </summary>
         [TestInitialize]
         public void Setup()
         {
@@ -27,9 +21,6 @@ namespace Restaurant.Tests
             _derunyId = _manager.Dishes.Add("Деруни", 85m, 15, new[] { potato }).Id;
         }
 
-        /// <summary>
-        /// Загальна вартість обчислюється як сума ціна × кількість.
-        /// </summary>
         [TestMethod]
         public void Add_CalculatesTotalPrice()
         {
@@ -39,18 +30,12 @@ namespace Restaurant.Tests
             Assert.AreEqual(3, order.DishCount);
         }
 
-        /// <summary>
-        /// Порожнє замовлення не створюється.
-        /// </summary>
         [TestMethod]
         public void Add_NoDishes_ThrowsValidationException()
         {
             Assert.ThrowsException<ValidationException>(() => _manager.Orders.Add(3, new Dictionary<int, int>()));
         }
 
-        /// <summary>
-        /// Зміна кількості перераховує вартість, 0 прибирає страву.
-        /// </summary>
         [TestMethod]
         public void ChangeDishQuantity_RecalculatesTotal()
         {
@@ -64,9 +49,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(255m, removed.TotalPrice);
         }
 
-        /// <summary>
-        /// Загальну вартість і номер столика можна змінити.
-        /// </summary>
         [TestMethod]
         public void ChangeTotalPriceAndTable_UpdatesOrder()
         {
@@ -80,9 +62,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(7, order.TableNumber);
         }
 
-        /// <summary>
-        /// Номер столика має бути додатним.
-        /// </summary>
         [TestMethod]
         public void ChangeTableNumber_Zero_ThrowsValidationException()
         {
@@ -91,9 +70,6 @@ namespace Restaurant.Tests
             Assert.ThrowsException<ValidationException>(() => _manager.Orders.ChangeTableNumber(id, 0));
         }
 
-        /// <summary>
-        /// Видалене замовлення більше не знаходиться.
-        /// </summary>
         [TestMethod]
         public void Remove_ExistingOrder_Removes()
         {
@@ -104,9 +80,6 @@ namespace Restaurant.Tests
             Assert.ThrowsException<EntityNotFoundException>(() => _manager.Orders.GetById(id));
         }
 
-        /// <summary>
-        /// Пошук замовлень за назвою страви та за номером столика.
-        /// </summary>
         [TestMethod]
         public void SearchOrders_ByDishNameAndTable_FindsOrders()
         {
@@ -117,9 +90,6 @@ namespace Restaurant.Tests
             Assert.AreEqual(5, _manager.Search.SearchOrders("5")[0].TableNumber);
         }
 
-        /// <summary>
-        /// Пошук інгредієнтів не залежить від регістру.
-        /// </summary>
         [TestMethod]
         public void SearchIngredients_IgnoresCase()
         {

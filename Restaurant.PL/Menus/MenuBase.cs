@@ -3,42 +3,23 @@ using Restaurant.BLL.Services;
 
 namespace Restaurant.PL.Menus
 {
-    /// <summary>
-    /// Базовий клас консольного меню з пунктами та циклом обробки вибору.
-    /// </summary>
+    /// <summary>Базове консольне меню</summary>
     public abstract class MenuBase
     {
         private readonly List<KeyValuePair<string, Action>> _items = new List<KeyValuePair<string, Action>>();
 
-        /// <summary>
-        /// Створює меню з доступом до бізнес-логіки.
-        /// </summary>
-        /// <param name="manager">Менеджер сервісів ресторану.</param>
-        /// <param name="title">Заголовок меню.</param>
         protected MenuBase(RestaurantManager manager, string title)
         {
             Manager = manager ?? throw new ArgumentNullException(nameof(manager));
             Title = title;
         }
 
-        /// <summary>
-        /// Менеджер сервісів ресторану.
-        /// </summary>
         protected RestaurantManager Manager { get; }
 
-        /// <summary>
-        /// Заголовок меню.
-        /// </summary>
         protected string Title { get; }
 
-        /// <summary>
-        /// Текст пункту виходу з меню.
-        /// </summary>
         protected virtual string ExitText => "Назад";
 
-        /// <summary>
-        /// Показує меню та обробляє вибір, доки користувач не вибере вихід.
-        /// </summary>
         public void Run()
         {
             while (true)
@@ -66,20 +47,11 @@ namespace Restaurant.PL.Menus
             }
         }
 
-        /// <summary>
-        /// Додає пункт меню.
-        /// </summary>
-        /// <param name="text">Текст пункту.</param>
-        /// <param name="action">Дія, що виконується при виборі.</param>
         protected void AddItem(string text, Action action)
         {
             _items.Add(new KeyValuePair<string, Action>(text, action));
         }
 
-        /// <summary>
-        /// Виконує дію та виводить помилки бізнес-логіки без аварійного завершення.
-        /// </summary>
-        /// <param name="action">Дія для виконання.</param>
         private static void Execute(Action action)
         {
             try
